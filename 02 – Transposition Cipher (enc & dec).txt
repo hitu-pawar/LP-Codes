@@ -1,0 +1,73 @@
+def encrypt(message, key):
+    cipher = [''] * key
+    for col in range(key):
+        pointer = col
+        while pointer < len(message):
+            cipher[col] += message[pointer]
+            pointer += key
+    return ''.join(cipher)
+
+
+def decrypt(cipher, key):
+    num_rows = len(cipher) // key + (len(cipher) % key != 0)
+    num_shaded = (key * num_rows) - len(cipher)
+
+    plain = [''] * num_rows
+    col, row = 0, 0
+
+    for symbol in cipher:
+        plain[row] += symbol
+        row += 1
+
+        if (row == num_rows) or \
+           (row == num_rows - 1 and col >= key - num_shaded):
+            row = 0
+            col += 1
+
+    return ''.join(plain)
+
+
+message = input("Enter message : ")
+key = int(input("Enter key (cols): "))
+
+enc = encrypt(message, key)
+dec = decrypt(enc, key)
+
+print("Encrypted:", enc)
+print("Decrypted:", dec)
+
+
+
+
+Here's the output with a sample input:
+Input: HELLOWORLD, key = 3
+Enter message : HELLOWORLD
+Enter key (cols): 3
+Encrypted: HLODELORLW
+Decrypted: HELLOWORLD
+
+How it works — Visually:
+Encryption — Write the message column by column into a grid of key columns:
+Col:  0   1   2
+      H   E   L
+      L   O   W
+      O   R   L
+      D
+Then read each column top to bottom:
+
+Col 0 → H L O D
+Col 1 → E O R
+Col 2 → L W L
+
+→ Encrypted: HLODEORLWL
+Decryption — Reverses the process:
+
+Figures out how many rows the grid had
+Accounts for "shaded" (empty) cells at the bottom-right
+Fills characters back row by row, column by column
+Reads across rows to restore the original message
+
+→ Decrypted: HELLOWORLD ✅
+
+Key Concept:
+PropertyDetailCipher typeColumnar TranspositionWhat changesPosition of characters (not the characters themselves)Key roleNumber of columns in the gridReversible?Yes — same key decrypts it

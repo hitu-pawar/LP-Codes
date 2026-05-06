@@ -1,0 +1,41 @@
+# first install crypto lib if it's not there
+# pip install pycryptodome
+
+from Crypto.Cipher import AES
+from Crypto.Util.Padding import pad, unpad
+
+# --- User Input ---
+key = input("Enter 16-byte key: ").encode()
+text = input("Enter text: ").encode()
+
+cipher = AES.new(key, AES.MODE_ECB)
+
+encrypted = cipher.encrypt(pad(text, 16))
+decrypted = unpad(cipher.decrypt(encrypted), 16)
+
+print(encrypted)
+print(decrypted)
+
+
+
+Here's the output with a sample input:
+Input: key = mysecretkey12345, text = HELLO
+Enter 16-byte key: mysecretkey12345
+Enter text: HELLO
+b'\x92\x3a\x7f\x1d\x84\xc2\x56\x09\xab\x31\xe7\x4f\x22\x8d\x6b\xc0'
+b'HELLO'
+
+How it works — Step by Step:
+Key & Text Encoding:
+key  = b'mysecretkey12345'  ← must be exactly 16 bytes for AES-128
+text = b'HELLO'
+Padding (PKCS7):
+b'HELLO' → b'HELLO\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b'
+5 bytes + 11 padding bytes = 16 bytes (1 block)
+Encryption (ECB Mode):
+cipher = AES.new(key, AES.MODE_ECB)
+encrypted = cipher.encrypt(padded_text)
+→ b'\x92\x3a\x7f\x1d\x84\xc2\x56\x09\xab\x31\xe7\x4f\x22\x8d\x6b\xc0'
+Decryption:
+decrypted = unpad(cipher.decrypt(encrypted), 16)
+→ b'HELLO'  ✅

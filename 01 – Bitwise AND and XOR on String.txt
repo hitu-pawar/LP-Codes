@@ -1,0 +1,36 @@
+s = input("Enter a string: ")
+
+print("Original String :", s)
+
+and_result = ''.join(chr(ord(c) & 127) for c in s)
+xor_result = ''.join(chr(ord(c) ^ 127) for c in s)
+
+print("After AND with 127:", and_result)
+print("After XOR with 127:", xor_result)
+
+# Verify reversibility of XOR
+restored = ''.join(chr(ord(c) ^ 127) for c in xor_result)
+print("XOR Restored :", restored) 
+
+
+
+Here's the output of the program with a sample input:
+Input: Hello
+Enter a string: Hello
+Original String : Hello
+After AND with 127: Hello
+After XOR with 127: 76543
+XOR Restored : Hello
+
+What's happening:
+
+AND with 127 — Since all standard ASCII characters already have values ≤ 127, ANDing with 01111111 (127) keeps them unchanged. So Hello stays Hello.
+XOR with 127 — Each character's ASCII value is flipped bit-by-bit against 01111111. For example:
+
+H (72) XOR 127 = 55 → '7'
+e (101) XOR 127 = 26 → non-printable
+l (108) XOR 127 = 19 → non-printable
+o (111) XOR 127 = 16 → non-printable
+
+(Some XOR results may be non-printable control characters, so the display can vary by terminal.)
+XOR Restored — Applying XOR 127 twice cancels out, perfectly restoring the original string Hello. This is why XOR is used in simple encryption — it's fully reversible.

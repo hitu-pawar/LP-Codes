@@ -1,0 +1,44 @@
+# first install crypto lib if it's not there
+# pip install pycryptodome
+
+from Crypto.Cipher import DES
+from Crypto.Util.Padding import pad, unpad
+
+# --- User Input ---
+key = input("Enter 8-byte key: ").encode()
+text = input("Enter text: ").encode()
+
+cipher = DES.new(key, DES.MODE_ECB)
+
+encrypted = cipher.encrypt(pad(text, 8))
+decrypted = unpad(cipher.decrypt(encrypted), 8)
+
+print(encrypted)
+print(decrypted)
+
+
+
+Here's the output with a sample input:
+Input: key = secret12, text = HELLO
+Enter 8-byte key: secret12
+Enter text: HELLO
+b'\x17\xa8\x9a\x14\x8c\xf4\x9a\x8d'
+b'HELLO'
+
+How it works — Step by Step:
+Key & Text Encoding:
+key  = b'secret12'   ← must be exactly 8 bytes for DES
+text = b'HELLO'
+Padding (PKCS7):
+b'HELLO' → b'HELLO\x03\x03\x03'  (padded to 8 bytes)
+DES works on 8-byte blocks, so the plaintext is padded to the nearest multiple of 8.
+Encryption (ECB Mode):
+cipher = DES.new(key, DES.MODE_ECB)
+encrypted = cipher.encrypt(padded_text)
+→ b'\x17\xa8\x9a\x14\x8c\xf4\x9a\x8d'
+Decryption:
+decrypted = unpad(cipher.decrypt(encrypted), 8)
+→ b'HELLO'  ✅
+
+Real DES vs Previous Code:
+FeatureProg 03 (Built-in)Prog 06 (Library)AlgorithmFake (Caesar shift)Real DESKey sizeAny lengthExactly 8 bytesBlock sizeN/A8 bytesRoundsNone16 Feistel roundsS-boxesNoYesModeN/AECBSecurityVery weakModerate (DES is legacy)LibraryNone neededpycryptodome

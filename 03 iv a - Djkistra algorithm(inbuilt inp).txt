@@ -1,0 +1,50 @@
+import heapq
+
+def dijkstra(graph, start_node):
+    distances = {node: float('infinity') for node in graph}
+    distances[start_node] = 0
+
+    pq = [(0, start_node)]
+    predecessors = {node: None for node in graph}
+
+    while pq:
+        current_distance, current_node = heapq.heappop(pq)
+
+        if current_distance > distances[current_node]:
+            continue
+
+        for neighbor, weight in graph[current_node].items():
+            distance = current_distance + weight
+
+            if distance < distances[neighbor]:
+                distances[neighbor] = distance
+                predecessors[neighbor] = current_node
+                heapq.heappush(pq, (distance, neighbor))
+
+    return distances, predecessors
+
+
+graph = {
+    'A': {'B': 5, 'C': 2},
+    'B': {'D': 4, 'E': 2},
+    'C': {'B': 8, 'E': 7},
+    'D': {'E': 6, 'F': 3},
+    'E': {'F': 1},
+    'F': {}
+}
+
+start = 'A'
+
+min_distances, path_tree = dijkstra(graph, start)
+
+print("Shortest distances from", start)
+for node, dist in min_distances.items():
+    print(f"{node} : {dist}")
+
+print("\nPredecessor tree:")
+for node, parent in path_tree.items():
+    print(f"{node} <- {parent}")
+
+
+
+

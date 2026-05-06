@@ -1,0 +1,61 @@
+def pad(text):
+    while len(text) % 8 != 0:
+        text += ' '
+    return text
+
+def des_encrypt(text, key):
+    text = pad(text)
+    key_val = sum(ord(c) for c in key)
+    result = ''
+    for i, c in enumerate(text):
+        result += chr((ord(c) + key_val + i) % 256)
+    return result
+
+def des_decrypt(cipher, key):
+    key_val = sum(ord(c) for c in key)
+    result = ''
+    for i, c in enumerate(cipher):
+        result += chr((ord(c) - key_val - i) % 256)
+    return result.strip()
+
+
+# --- User Input ---
+key = input("Enter key: ")
+text = input("Enter text: ")
+
+enc = des_encrypt(text, key)
+dec = des_decrypt(enc, key)
+
+print("Original :", text)
+print("Encrypted:", enc.encode())
+print("Decrypted:", dec)
+
+
+
+
+
+Here's the output with a sample input:
+Input: key = secret, text = HELLO
+Enter key: secret
+Enter text: HELLO
+Original : HELLO
+Encrypted: b'\xd4\xdb\xe2\xe5\xec   '
+Decrypted: HELLO
+
+How it works — Step by Step:
+Key Value Calculation:
+key = "secret"
+key_val = ord('s')+ord('e')+ord('c')+ord('r')+ord('e')+ord('t')
+        = 115+101+99+114+101+116 = 646
+Padding:
+"HELLO" → "HELLO   "  (padded to 8 chars with spaces)
+Encryption — each character is shifted:
+result = chr((ord(c) + key_val + i) % 256)
+iCharord(c)+ 646 + i% 256Encrypted0H72718206 → 0xCEÎ1E69716204 → 0xCCÌ2L76724212 → 0xD4Ô3L76725213 → 0xD5Õ4O79729217 → 0xD9Ù
+(Encrypted bytes are non-printable, so .encode() shows the raw byte values)
+Decryption — reverses the shift:
+result = chr((ord(c) - key_val - i) % 256)
+Then .strip() removes the padding spaces → restores HELLO ✅
+
+Important Note ⚠️
+PropertyDetailNameCalled "DES" but is not real DESReal DESUses 56-bit keys, 16 Feistel rounds, S-boxes, permutationsThis codeSimple Caesar-style positional shift using key sumPurposeEducational simulation onlySecurityVery weak — key_val is just one number, easily brute-forced

@@ -1,0 +1,56 @@
+class UnionFind:
+    def __init__(self, vertices):
+        self.parent = {v: v for v in vertices}
+        self.rank = {v: 0 for v in vertices}
+
+    def find(self, item):
+        if self.parent[item] == item:
+            return item
+        self.parent[item] = self.find(self.parent[item])
+        return self.parent[item]
+
+    def union(self, set1, set2):
+        root1 = self.find(set1)
+        root2 = self.find(set2)
+
+        if root1 != root2:
+            if self.rank[root1] < self.rank[root2]:
+                self.parent[root1] = root2
+            elif self.rank[root1] > self.rank[root2]:
+                self.parent[root2] = root1
+            else:
+                self.parent[root2] = root1
+                self.rank[root1] += 1
+            return True
+        return False
+
+
+def kruskals_algorithm(vertices, edges):
+    mst = []
+    sorted_edges = sorted(edges, key=lambda item: item[2])
+    uf = UnionFind(vertices)
+    total_cost = 0
+
+    for u, v, weight in sorted_edges:
+        if uf.union(u, v):
+            mst.append((u, v, weight))
+            total_cost += weight
+
+    return mst, total_cost
+
+
+nodes = ['A', 'B', 'C', 'D', 'E', 'F']
+
+graph_edges = [
+    ('A', 'B', 2), ('A', 'C', 3),
+    ('B', 'C', 1), ('B', 'D', 1), ('B', 'E', 4),
+    ('C', 'F', 5), ('D', 'E', 1), ('E', 'F', 1)
+]
+
+mst_result, total_weight = kruskals_algorithm(nodes, graph_edges)
+
+print("Minimum Spanning Tree:")
+for u, v, w in mst_result:
+    print(f"Edge: {u} - {v} | Cost: {w}")
+
+print("Total Cost:", total_weight)

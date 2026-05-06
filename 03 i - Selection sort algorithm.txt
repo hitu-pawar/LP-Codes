@@ -1,0 +1,28 @@
+def selection_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        min_idx = i
+        for j in range(i + 1, n):
+            if arr[j] < arr[min_idx]:
+                min_idx = j
+        arr[i], arr[min_idx] = arr[min_idx], arr[i]
+    return arr
+
+# --- User Input ---
+data = list(map(int, input("Enter elements (space separated): ").split()))
+
+print(f"Original array: {data}")
+
+sorted_data = selection_sort(data.copy())
+
+print(f"Sorted array: {sorted_data}")
+
+
+
+Algorithm एकदम सोप्या भाषेत:
+Selection sort म्हणजे "सर्वात लहान शोधा आणि पुढे ठेवा" — बस्स एवढंच!
+प्रत्येक pass मध्ये:
+
+उरलेल्या array मधून सर्वात लहान number शोधतो
+तो current position शी swap करतो
+पुढच्या position कडे जातो

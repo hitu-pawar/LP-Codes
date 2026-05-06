@@ -1,0 +1,102 @@
+import heapq
+
+def dijkstra(graph, start_node):
+    distances = {node: float('infinity') for node in graph}
+    distances[start_node] = 0
+
+    pq = [(0, start_node)]
+    predecessors = {node: None for node in graph}
+
+    while pq:
+        current_distance, current_node = heapq.heappop(pq)
+
+        if current_distance > distances[current_node]:
+            continue
+
+        for neighbor, weight in graph[current_node].items():
+            distance = current_distance + weight
+
+            if distance < distances[neighbor]:
+                distances[neighbor] = distance
+                predecessors[neighbor] = current_node
+                heapq.heappush(pq, (distance, neighbor))
+
+    return distances, predecessors
+
+
+# --- User Input ---
+graph = {}
+
+n = int(input("Enter number of vertices: "))
+
+for _ in range(n):
+    vertex = input("Enter vertex: ")
+    neighbors = {}
+
+    m = int(input(f"Enter number of neighbors for {vertex}: "))
+    for _ in range(m):
+        neigh = input("Enter neighbor: ")
+        weight = int(input(f"Enter weight of edge {vertex}-{neigh}: "))
+        neighbors[neigh] = weight
+
+    graph[vertex] = neighbors
+
+start = input("Enter starting node: ")
+
+
+# --- Execution ---
+min_distances, path_tree = dijkstra(graph, start)
+
+print("Shortest distances from", start)
+for node, dist in min_distances.items():
+    print(f"{node} : {dist}")
+
+print("\nPredecessor tree:")
+for node, parent in path_tree.items():
+    print(f"{node} <- {parent}")
+
+Enter number of vertices: 6
+Enter vertex: A
+Enter number of neighbors for A: 2
+Enter neighbor: B  |  Enter weight: 5
+Enter neighbor: C  |  Enter weight: 2
+
+Enter vertex: B
+Enter number of neighbors for B: 2
+Enter neighbor: D  |  Enter weight: 4
+Enter neighbor: E  |  Enter weight: 2
+
+Enter vertex: C
+Enter number of neighbors for C: 2
+Enter neighbor: B  |  Enter weight: 8
+Enter neighbor: E  |  Enter weight: 7
+
+Enter vertex: D
+Enter number of neighbors for D: 2
+Enter neighbor: E  |  Enter weight: 6
+Enter neighbor: F  |  Enter weight: 3
+
+Enter vertex: E
+Enter number of neighbors for E: 1
+Enter neighbor: F  |  Enter weight: 1
+
+Enter vertex: F
+Enter number of neighbors for F: 0
+
+Enter starting node: A
+
+Shortest distances from A
+A : 0
+B : 5
+C : 2
+D : 9
+E : 7
+F : 8
+
+Predecessor tree:
+A <- None
+B <- A
+C <- A
+D <- B
+E <- B
+F <- E

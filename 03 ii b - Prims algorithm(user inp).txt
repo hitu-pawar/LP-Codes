@@ -1,0 +1,109 @@
+import heapq
+
+def prims_algorithm(graph, start_node):
+    mst = []
+    visited = set()
+    edges_heap = []
+
+    visited.add(start_node)
+
+    for neighbor, weight in graph[start_node].items():
+        heapq.heappush(edges_heap, (weight, start_node, neighbor))
+
+    total_cost = 0
+
+    while edges_heap:
+        cost, u, v = heapq.heappop(edges_heap)
+
+        if v in visited:
+            continue
+
+        visited.add(v)
+        mst.append((u, v, cost))
+        total_cost += cost
+
+        for neighbor, weight in graph[v].items():
+            if neighbor not in visited:
+                heapq.heappush(edges_heap, (weight, v, neighbor))
+
+    return mst, total_cost
+
+
+# --- User Input ---
+graph = {}
+
+n = int(input("Enter number of vertices: "))
+
+for _ in range(n):
+    vertex = input("Enter vertex: ")
+    neighbors = {}
+
+    m = int(input(f"Enter number of neighbors for {vertex}: "))
+    for _ in range(m):
+        neigh = input("Enter neighbor: ")
+        weight = int(input(f"Enter weight of edge {vertex}-{neigh}: "))
+        neighbors[neigh] = weight
+
+    graph[vertex] = neighbors
+
+start = input("Enter starting vertex: ")
+
+
+# --- Execution ---
+mst_result, total_weight = prims_algorithm(graph, start)
+
+print(f"\nMinimum Spanning Tree starting from {start}:")
+for u, v, weight in mst_result:
+    print(f"Edge: {u} - {v} | Cost: {weight}")
+
+print(f"\nTotal MST Weight: {total_weight}")
+
+
+Enter number of vertices: 6
+
+Enter vertex: A
+Enter number of neighbors for A: 2
+Enter neighbor: B  |  Enter weight: 2
+Enter neighbor: C  |  Enter weight: 3
+
+Enter vertex: B
+Enter number of neighbors for B: 4
+Enter neighbor: A  |  Enter weight: 2
+Enter neighbor: C  |  Enter weight: 1
+Enter neighbor: D  |  Enter weight: 1
+Enter neighbor: E  |  Enter weight: 4
+
+Enter vertex: C
+Enter number of neighbors for C: 3
+Enter neighbor: A  |  Enter weight: 3
+Enter neighbor: B  |  Enter weight: 1
+Enter neighbor: F  |  Enter weight: 5
+
+Enter vertex: D
+Enter number of neighbors for D: 2
+Enter neighbor: B  |  Enter weight: 1
+Enter neighbor: E  |  Enter weight: 1
+
+Enter vertex: E
+Enter number of neighbors for E: 3
+Enter neighbor: B  |  Enter weight: 4
+Enter neighbor: D  |  Enter weight: 1
+Enter neighbor: F  |  Enter weight: 1
+
+Enter vertex: F
+Enter number of neighbors for F: 2
+Enter neighbor: C  |  Enter weight: 5
+Enter neighbor: E  |  Enter weight: 1
+
+Enter starting vertex: A
+
+Minimum Spanning Tree starting from A:
+Edge: A - B | Cost: 2
+Edge: B - C | Cost: 1
+Edge: B - D | Cost: 1
+Edge: D - E | Cost: 1
+Edge: E - F | Cost: 1
+
+Total MST Weight: 6
+
+

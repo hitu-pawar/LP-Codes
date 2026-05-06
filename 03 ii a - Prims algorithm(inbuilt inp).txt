@@ -1,0 +1,51 @@
+import heapq
+
+def prims_algorithm(graph, start_node):
+    mst = []
+    visited = set()
+    edges_heap = []
+
+    visited.add(start_node)
+
+    for neighbor, weight in graph[start_node].items():
+        heapq.heappush(edges_heap, (weight, start_node, neighbor))
+
+    total_cost = 0
+
+    while edges_heap:
+        cost, u, v = heapq.heappop(edges_heap)
+
+        if v in visited:
+            continue
+
+        visited.add(v)
+        mst.append((u, v, cost))
+        total_cost += cost
+
+        for neighbor, weight in graph[v].items():
+            if neighbor not in visited:
+                heapq.heappush(edges_heap, (weight, v, neighbor))
+
+    return mst, total_cost
+
+
+weighted_graph = {
+    'A': {'B': 2, 'C': 3},
+    'B': {'A': 2, 'C': 1, 'D': 1, 'E': 4},
+    'C': {'A': 3, 'B': 1, 'F': 5},
+    'D': {'B': 1, 'E': 1},
+    'E': {'B': 4, 'D': 1, 'F': 1},
+    'F': {'C': 5, 'E': 1}
+}
+
+start = 'A'
+
+mst_result, total_weight = prims_algorithm(weighted_graph, start)
+
+print(f"Minimum Spanning Tree starting from {start}:")
+for u, v, weight in mst_result:
+    print(f"Edge: {u} - {v} | Cost: {weight}")
+
+print(f"\nTotal MST Weight: {total_weight}")
+
+here we are taking the input inbuilt so i want to chnag it to user input l;et user input the dont make any othger changes just that
